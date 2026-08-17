@@ -1,26 +1,105 @@
 {%extends 'layout.html'%}
 {%block content%}
-<div class="container-fluid d-grid">
-    <h1
-      id="about-us-title"
-      class="mx-auto mt-2 mb-5 fw-bold font-monospace border-bottom border-danger"
-    >
-      SOS Hotline in Malaysia
-    </h1>
-    <div class="container-sm mx-auto">
-        <ul class="list-group">
-            <li class="list-group-item"><h4>Lifeline Association Malaysia</h4>Contact Number: 03-42657995 <br><a class="link-info text-decoration-none" href="https://lifeline.org.my/7995/?lang=en" target="_blank">https://lifeline.org.my</a></li>
-            <li class="list-group-item"><h4>Befrienders Kuala Lumpur</h4>Contact Number: 03-76272929 <br><a class="link-info text-decoration-none" href="https://www.befrienders.org.my" target="_blank">https://www.befrienders.org.my</a><br><a class="link-info text-decoration-none" href="https://www.befrienders.org.my/centre-in-malaysia" target="_blank">Check Out Other Area</a></li>
-            <li class="list-group-item"><h4>Malaysian Mental Health Association (MMHA)</h4>
-                Contact Number: +603-27806803/+6017-6133039<br>
-                <a class="link-info text-decoration-none" href="https://mmha.org.my" target="_blank">https://mmha.org.my</a></li>
-            <li class="list-group-item"><h4>Relate Malaysia</h4>
-                Contact Number: N/A<br>
-                <a class="link-info text-decoration-none" href="https://relate.com.my" target="_blank">https://relate.com.my</a></li>
-            <li class="list-group-item"><h4>Mental Illness Awareness and Support Association (MIASA)</h4>
-                Contact Number: 1-800-820066<br>
-                <a class="link-info text-decoration-none" href="https://www.miasa.org.my" target="_blank">https://www.miasa.org.my</a></li>       
-        </ul>
+<div class="page">
+  <div class="page-head">
+    <span class="page-head__eyebrow" style="background: var(--danger-soft); color: var(--danger-strong)">
+      Immediate support
+    </span>
+    <h1 id="about-us-title" class="page-head__title">You don't have to handle this alone</h1>
+    <p class="page-head__lead">
+      These services are staffed by trained people who want to hear from you. Reaching out
+      is not an overreaction, and you do not need to be in danger to call.
+    </p>
+  </div>
+
+  <div class="safety-note" style="margin-bottom: 2rem">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      <path d="M12 9v4m0 4h.01" />
+    </svg>
+    <div>
+      <strong>If you are in immediate danger,</strong> call your local emergency number or
+      go to the nearest emergency department. The lines below are based in Malaysia — if
+      you are elsewhere, please search for your national crisis line.
     </div>
+  </div>
+
+  <div class="helpline-grid">
+    <article class="helpline">
+      <h2 class="helpline__name">Befrienders Kuala Lumpur</h2>
+      <p class="helpline__meta">24 hours, every day · emotional support</p>
+      <a class="helpline__tel" href="tel:0376272929">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        03-7627 2929
+      </a>
+      <div class="helpline__links">
+        <a href="https://www.befrienders.org.my" target="_blank" rel="noopener noreferrer">befrienders.org.my</a>
+        <a href="https://www.befrienders.org.my/centre-in-malaysia" target="_blank" rel="noopener noreferrer">Other centres</a>
+      </div>
+    </article>
+
+    <article class="helpline">
+      <h2 class="helpline__name">MIASA Crisis Helpline</h2>
+      <p class="helpline__meta">Mental Illness Awareness &amp; Support Association</p>
+      <a class="helpline__tel" href="tel:1800820066">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        1-800-82-0066
+      </a>
+      <div class="helpline__links">
+        <a href="https://www.miasa.org.my" target="_blank" rel="noopener noreferrer">miasa.org.my</a>
+      </div>
+    </article>
+
+    <article class="helpline">
+      <h2 class="helpline__name">Lifeline Association Malaysia</h2>
+      <p class="helpline__meta">Counselling and emotional support</p>
+      <a class="helpline__tel" href="tel:0342657995">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        03-4265 7995
+      </a>
+      <div class="helpline__links">
+        <a href="https://lifeline.org.my/7995/?lang=en" target="_blank" rel="noopener noreferrer">lifeline.org.my</a>
+      </div>
+    </article>
+
+    <article class="helpline">
+      <h2 class="helpline__name">Malaysian Mental Health Association</h2>
+      <p class="helpline__meta">MMHA · psychological support services</p>
+      <a class="helpline__tel" href="tel:0327806803">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        03-2780 6803
+      </a>
+      <p class="helpline__alt">or +6017-613 3039</p>
+      <div class="helpline__links">
+        <a href="https://mmha.org.my" target="_blank" rel="noopener noreferrer">mmha.org.my</a>
+      </div>
+    </article>
+
+    <article class="helpline">
+      <h2 class="helpline__name">Relate Malaysia</h2>
+      <p class="helpline__meta">Online mental health services</p>
+      <div class="helpline__links" style="margin-top: 0.9rem">
+        <a href="https://relate.com.my" target="_blank" rel="noopener noreferrer">relate.com.my</a>
+      </div>
+    </article>
+  </div>
+
+  <p class="text-muted" style="margin-top: 2rem; font-size: 0.9rem">
+    Numbers can change. If a line does not connect, please try another on this list or
+    search for your nearest service.
+  </p>
 </div>
 {%endblock content%}

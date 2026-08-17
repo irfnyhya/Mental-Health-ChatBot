@@ -1,35 +1,49 @@
 {% extends 'layout.html' %}
 {% block content %}
-<div class="container-sm px-5">
+<div class="page page--narrow">
+  <a href="{{url_for('journals.all_journals')}}"
+     class="link-info text-decoration-none d-inline-block mb-4" style="font-size: 0.9rem">
+    &larr; All entries
+  </a>
+
+  <div class="surface surface--pad">
     <form method="POST" action="">
       {{form.hidden_tag()}}
       <fieldset class="form-group d-grid gap-3">
-        <legend
-          class="fs-1 fw-bold font-monospace border-bottom border-info mb-3 mt-2"
-        >
-          {{legend}}
-        </legend>
+        <legend>{{legend}}</legend>
+
         <div class="form-group">
-          {{form.mood.label(class="form-control-label")}} {%if
-          form.mood.errors%} {{form.mood(class="form-control form-control-lg
-          is-invalid")}} {%for error in form.mood.errors%}
-          <div class="invalid-feedback">{{error}}</div>
-          {%endfor%} {%else%} {{form.mood(class="form-control form-control-lg")}}
+          {{form.mood.label(class="form-control-label")}}
+          {%if form.mood.errors%}
+            {{form.mood(class="form-control form-control-lg is-invalid")}}
+            {%for error in form.mood.errors%}
+              <div class="invalid-feedback">{{error}}</div>
+            {%endfor%}
+          {%else%}
+            {{form.mood(class="form-control form-control-lg", placeholder="e.g. tired, hopeful, flat, anxious")}}
           {%endif%}
         </div>
+
         <div class="form-group">
-          {{form.content.label(class="form-control-label")}} {%if
-          form.content.errors%} {{form.content(class="form-control
-          form-control-lg is-invalid")}} {%for error in form.content.errors%}
-          <div class="invalid-feedback">{{error}}</div>
-          {%endfor%} {%else%} {{form.content(class="form-control
-          form-control-lg",style="height:350px")}} {%endif%}
+          {{form.content.label(class="form-control-label")}}
+          {%if form.content.errors%}
+            {{form.content(class="form-control is-invalid", style="height:320px")}}
+            {%for error in form.content.errors%}
+              <div class="invalid-feedback">{{error}}</div>
+            {%endfor%}
+          {%else%}
+            {{form.content(class="form-control", style="height:320px", placeholder="What happened today, and how did it leave you feeling? There's no wrong way to write this.")}}
+          {%endif%}
         </div>
       </fieldset>
-      <div class="form-group">
-        {{form.submit(class="btn btn-outline-info btn-lg mt-3")}}
+
+      <div class="form-group d-flex flex-wrap gap-2 mt-4">
+        {{form.submit(class="btn btn-info btn-lg")}}
+        <a href="{{url_for('journals.all_journals')}}" class="btn btn-outline-secondary btn-lg">
+          Cancel
+        </a>
       </div>
     </form>
   </div>
-
+</div>
 {% endblock content%}

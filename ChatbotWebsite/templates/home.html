@@ -1,138 +1,215 @@
-{%extends 'layout.html'%} {%block navigation%}{%endblock navigation%} {%block content%}
-<div id="home-container" class="container-fluid d-grid gap-3">
-  <img
-    src="{{url_for('static',filename='images/chatbot.png')}}"
-    alt="Mental Health Chatbot Picture"
-    class="rounded-circle border border-secondary mt-3 mx-auto d-block shadow"
-    style="width: 21.875rem; height: 21.875rem"
-  />
-  <h1
-    id="chatbot-name"
-    class="mx-auto my-2 fw-bold font-monospace border-bottom border-info"
-  >
-    Mental Health Chatbot
-  </h1>
+{%extends 'layout.html'%} {%block content%}
 
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="hero__inner">
+    <div class="hero__copy">
+      <span class="page-head__eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" style="width: 0.85rem; height: 0.85rem">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+        Free · Private · Available anytime
+      </span>
 
+      <h1 class="hero__title display-title">
+        A calm place to talk about<br />
+        <span class="hero__accent">how you're really doing.</span>
+      </h1>
 
+      <p class="hero__lead">
+        Ask about anxiety, sleep, stress or low mood and get clear, judgement-free
+        information. Take a self-assessment, try a breathing exercise, or keep a private
+        journal — at your own pace.
+      </p>
+
+      <div class="hero__actions">
         {% if current_user.is_authenticated %}
-        <a
-          id="chat-now-link"
-          class="btn btn-info mx-auto d-block"
-          style="
-            --bs-btn-padding-y: 1.25rem;
-            --bs-btn-padding-x: 5.5rem;
-            --bs-btn-font-size: 2rem;
-            --bs-btn-font-weight: 700;
-          "
-          href="{{url_for('chatbot.chat')}}"
-        >
-          CHAT NOW
+        <a id="chat-now-link" class="btn btn-info btn-hero" href="{{url_for('chatbot.chat')}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          Continue chatting
         </a>
         {% else %}
         <button
           id="start-now-link"
-          class="btn btn-info mx-auto d-block"
-          style="
-            --bs-btn-padding-y: 1.25rem;
-            --bs-btn-padding-x: 5.5rem;
-            --bs-btn-font-size: 2rem;
-            --bs-btn-font-weight: 700;
-          "
+          class="btn btn-info btn-hero"
           data-bs-toggle="modal"
           data-bs-target="#entryModal"
         >
-        LOGIN / REGISTER
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          Start a conversation
         </button>
-        <div
-          class="modal fade"
-          id="entryModal"
-          tabindex="-1"
-          aria-labelledby="entryModalLabel"
-          aria-hidden="true"
-        >
-          <div
-            class="modal-dialog modal-dialog-centered modal-dialog-scrollable"
-          >
-            <div class="modal-content">
-              <div class="modal-header border-bottom-0 pb-0">
-                <h1 class="modal-title fw-bold font-monospace lh-sm">
-                  Login / Register
-                </h1>
-                <button
-                  type="button"
-                  class="btn-close"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                ></button>
-              </div>
-              <div class="modal-body">
-                <div class="row">
-                  <div class="col d-flex flex-column align-items-center">
-                    <small class="text-muted">Already Have an Account?</small>
-                    <a
-                      class="btn btn-outline-info btn-lg mt-1"
-                      href="{{url_for('users.login')}}"
-                      >Login Now</a
-                    >
-                  </div>
-                  <div class="col d-flex flex-column align-items-center">
-                    <small class="text-muted">New User? Wohoo</small>
-                    <a
-                      class="btn btn-outline-info btn-lg mt-1"
-                      href="{{url_for('users.register')}}"
-                      >Register Now</a
-                    >
-                  </div>
-                </div>
-              </div>
-              <hr />
-              <div class="modal-header border-bottom-0 pb-0">
-                <h1 class="modal-title fw-bold font-monospace lh-sm">
-                  Or as Guest
-                </h1>
-              </div>
-              <div class="modal-body">
-                <a
-                  class="btn btn-outline-info btn-lg d-block"
-                  href="{{url_for('chatbot.chat')}}"
-                  style="--bs-btn-padding-x: 2.5rem"
-                  >Continue</a
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-        {%endif%}
-      
+        {% endif %}
 
-    <a
-      href="{{url_for('main.about')}}"
-      id="about-me-link"
-      class="btn btn-outline-info mx-auto d-block"
-      style="
-        --bs-btn-padding-y: 1.25rem;
-        --bs-btn-padding-x: 5.5rem;
-        --bs-btn-font-size: 2rem;
-        --bs-btn-border-width: 0;
-      "
-    >
-      About Us
-    </a>
-    {%if current_user.is_authenticated %}
-        <a
-          href="{{url_for('users.logout')}}"
-          id="about-me-link"
-          class="btn btn-outline-secondary mx-auto d-block"
-          style="
-            --bs-btn-padding-x: 3.5rem;
-            --bs-btn-font-size: 1rem;
-          "
-        >
-          Logout
+        <a href="{{url_for('main.about')}}" id="about-me-link" class="btn btn-outline-info btn-hero">
+          How it works
         </a>
-      {%endif%}
+      </div>
+
+      <ul class="hero__trust">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          Continue as a guest — no account needed
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4m0-4h.01" />
+          </svg>
+          Educational only — never a diagnosis
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="hero__orb"></div>
+      <img
+        src="{{url_for('static',filename='images/chatbot.png')}}"
+        alt="Mental Health Chatbot"
+        class="hero__portrait"
+      />
+      <div class="hero__chip hero__chip--a">
+        <strong>You</strong>
+        <span>I've been feeling really tired lately.</span>
+      </div>
+      <div class="hero__chip hero__chip--b">
+        <strong>Mental Health Bot</strong>
+        <span>Thank you for telling me. How long has it felt like this?</span>
+      </div>
+    </div>
   </div>
-  
-  {%endblock content%}
+</section>
+
+<!-- ===== What you can do ===== -->
+<section class="page page--wide" id="features">
+  <div class="page-head text-center">
+    <h2 class="page-head__title">Four ways to look after yourself</h2>
+    <p class="page-head__lead mx-auto">
+      Everything here is optional. Use what helps and skip what doesn't.
+    </p>
+  </div>
+
+  <div class="feature-grid">
+    <article class="surface surface--pad surface--lift feature">
+      <div class="feature__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+      </div>
+      <h3>Talk it through</h3>
+      <p>
+        Describe what's going on in your own words, or pick a topic like anxiety,
+        loneliness or sleep to read about it.
+      </p>
+    </article>
+
+    <article class="surface surface--pad surface--lift feature">
+      <div class="feature__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3 8-8" />
+          <path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" />
+        </svg>
+      </div>
+      <h3>Check in with a test</h3>
+      <p>
+        Short, well-known self-assessments help you put words to how you've been
+        feeling over the past couple of weeks.
+      </p>
+    </article>
+
+    <article class="surface surface--pad surface--lift feature">
+      <div class="feature__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+        </svg>
+      </div>
+      <h3>Slow down</h3>
+      <p>
+        Guided breathing, body scan and meditation audio for when your thoughts are
+        moving faster than you are.
+      </p>
+    </article>
+
+    <article class="surface surface--pad surface--lift feature">
+      <div class="feature__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+      </div>
+      <h3>Keep a journal</h3>
+      <p>
+        Track your mood over time in a private space. Looking back is often how a
+        pattern first becomes visible.
+      </p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Crisis banner ===== -->
+<section class="page page--wide" style="padding-top: 0">
+  <div class="safety-note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      <path d="M12 9v4m0 4h.01" />
+    </svg>
+    <div>
+      <strong>If you are in crisis right now, please don't wait for a chatbot.</strong>
+      Reach a real person on a crisis line —
+      <a href="{{url_for('main.sos')}}">see the helpline list</a> — or contact your local
+      emergency services.
+    </div>
+  </div>
+</section>
+
+{% if not current_user.is_authenticated %}
+<!-- ===== Entry modal ===== -->
+<div class="modal fade" id="entryModal" tabindex="-1" aria-labelledby="entryModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title" id="entryModalLabel">Before we start</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="text-muted" style="font-size: 0.94rem">
+          An account saves your conversation and journal entries. If you'd rather leave no
+          trace, continue as a guest — nothing is stored.
+        </p>
+
+        <div class="d-grid gap-2 mt-3">
+          <a class="btn btn-info btn-lg" href="{{url_for('chatbot.chat')}}">
+            Continue as guest
+          </a>
+          <div class="entry-divider"><span>or</span></div>
+          <a class="btn btn-outline-info btn-lg" href="{{url_for('users.login')}}">
+            Log in
+          </a>
+          <a class="btn btn-outline-secondary btn-lg" href="{{url_for('users.register')}}">
+            Create an account
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
+{%endif%}
+
+{%endblock content%}

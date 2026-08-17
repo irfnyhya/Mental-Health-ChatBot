@@ -1,5 +1,7 @@
 # Python-Mental-Health-Chatbot(Web-based)
 
+Developed by **Irfan** (irfanyahya808@gmail.com)
+
 This is my final year project at my university
 
 AIM: This is built to educate users with the correct knowledge of mental health and also provide some functions to improve mental health ***(NOT DIAGNOSIS)***.

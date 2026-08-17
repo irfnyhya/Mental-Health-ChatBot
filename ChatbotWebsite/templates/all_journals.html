@@ -1,45 +1,78 @@
 {% extends 'layout.html' %}
 {% block content %}
-    
-    <div class="container-fluid d-grid">
-        <a class="btn mx-auto mt-3 mb-4 btn-info btn-lg" href="{{url_for('journals.new_journal')}}">Add Journal</a>
-        <div class="ms-auto">
-            {% for page_num in journals.iter_pages(left_edge=1,right_edge=1, left_current=1,right_current=1) %}
-                {%if page_num%}
-                    {%if journals.page ==page_num%}
-                    <a href="{{url_for('journals.all_journals',page=page_num)}}" class="btn btn-secondary mb-4">{{page_num}}</a>
-                    {%else%}
-                        <a href="{{url_for('journals.all_journals',page=page_num)}}" class="btn btn-outline-secondary mb-4">{{page_num}}</a>
-                    {%endif%}
-                {%else%}
-                    ...
-                {%endif%}
-            {% endfor %}
-        </div>
-        {% for journal in journals.items %}
-            <div class="container py-1">
-            <div class="row d-flex justify-content-center align-items-center">
-                <div class="col col-10">
-                <div class="card mb-5 border-info" style="border-radius: 15px;">
-                    <div class="card-body p-4">
-                    <h3 class="mb-3">Feeling <a href="{{url_for('journals.journal',journal_id=journal.id)}}" class="text-info text-decoration-none">{{journal.mood}}</a> on {{journal.timestamp.strftime('%d.%m.%Y')}}</h3>
-                    <p class="text-truncate">{{journal.content}} </p>
-                    
-                    <hr class="my-3">
-                    <div class="d-flex justify-content-start align-items-center">
-                        <img src="{{url_for('static',filename='profile_images/'+current_user.profile_image)}}" alt="profile-avatar"
-                            class="img-fluid rounded-circle me-3" width="50">
-                        <div class="col">
-                            <p class="mb-0">{{journal.user.username}}</p>
-                            <small class="text-muted">Created on {{journal.timestamp.strftime('%d/%m/%Y, %A, %H:%M')}}</small>
-                        </div>
-                        <a href="{{url_for('journals.journal',journal_id=journal.id)}}" class="btn btn-outline-secondary">View</a>
-                    </div>
-                    </div>
-                </div>
-                </div>
-            </div>
-            </div>
-        {% endfor %}
+<div class="page page--wide">
+  <div class="journal-toolbar">
+    <div>
+      <span class="page-head__eyebrow">Journal</span>
+      <h1 class="page-head__title" style="margin-bottom: 0.25rem">Your entries</h1>
+      <p class="page-head__lead" style="margin: 0">
+        A private space to note how you're doing. Looking back is often how a pattern
+        first becomes visible.
+      </p>
     </div>
-{% endblock content%}   
+    <a class="btn btn-info btn-lg" href="{{url_for('journals.new_journal')}}">
+      + New entry
+    </a>
+  </div>
+
+  {% if journals.items %}
+  <div class="journal-grid">
+    {% for journal in journals.items %}
+    <article class="journal-card">
+      <a href="{{url_for('journals.journal',journal_id=journal.id)}}" class="journal-card__mood">
+        {{journal.mood}}
+      </a>
+      <p class="journal-card__date">{{journal.timestamp.strftime('%A, %d %B %Y')}}</p>
+      <p class="journal-card__excerpt">{{journal.content}}</p>
+
+      <div class="journal-card__foot">
+        <img src="{{url_for('static',filename='profile_images/'+current_user.profile_image)}}"
+             alt="" />
+        <div class="flex-grow-1">
+          <p class="journal-card__author">{{journal.user.username}}</p>
+          <small class="text-muted" style="font-size: 0.76rem">
+            {{journal.timestamp.strftime('%H:%M')}}
+          </small>
+        </div>
+        <a href="{{url_for('journals.journal',journal_id=journal.id)}}"
+           class="btn btn-outline-secondary btn-sm">Read</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <nav class="pagination-row" aria-label="Journal pages">
+    {% for page_num in journals.iter_pages(left_edge=1,right_edge=1, left_current=1,right_current=1) %}
+      {%if page_num%}
+        {%if journals.page == page_num%}
+          <a href="{{url_for('journals.all_journals',page=page_num)}}" class="btn btn-info btn-sm">{{page_num}}</a>
+        {%else%}
+          <a href="{{url_for('journals.all_journals',page=page_num)}}" class="btn btn-outline-secondary btn-sm">{{page_num}}</a>
+        {%endif%}
+      {%else%}
+        <span class="btn btn-sm disabled" style="border: 0">…</span>
+      {%endif%}
+    {% endfor %}
+  </nav>
+
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-state__icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+    </div>
+    <h2 style="font-size: 1.2rem">No entries yet</h2>
+    <p class="text-muted" style="max-width: 28rem; margin: 0 auto 1.5rem">
+      Writing down how a day felt takes a minute, and gives you something to look back on
+      when you're trying to work out whether things are shifting.
+    </p>
+    <a class="btn btn-info btn-lg" href="{{url_for('journals.new_journal')}}">
+      Write your first entry
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock content%}

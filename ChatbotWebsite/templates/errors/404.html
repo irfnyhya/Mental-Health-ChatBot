@@ -1,11 +1,17 @@
 {%extends "layout.html"%}
 {%block content%}
-<div class="container-fluid d-grid">
-    <h1
-      class="mt-2 mb-2 fw-bold font-monospace"
-    >
-    Oops. Page Not Found (Error 404)
-    </h1>
-        <p>That page does not exist. Please try a different location</p>
+<div class="error-page">
+  <div>
+    <p class="error-page__code">404</p>
+    <h1 class="error-page__title">We couldn't find that page</h1>
+    <p>
+      The link may be out of date, or the page may have moved. Nothing has gone wrong on
+      your end.
+    </p>
+    <div class="d-flex flex-wrap gap-2 justify-content-center mt-4">
+      <a class="btn btn-info" href="{{url_for('main.home')}}">Back to home</a>
+      <a class="btn btn-outline-info" href="{{url_for('chatbot.chat')}}">Open the chat</a>
     </div>
+  </div>
+</div>
 {%endblock content%}

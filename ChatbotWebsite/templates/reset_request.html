@@ -1,25 +1,36 @@
 {%extends "layout.html"%} {%block content%}
-<div class="container-sm px-5">
-  <form method="POST" action="">
-    {{form.hidden_tag()}}
-    <fieldset class="form-group d-grid gap-3">
-      <legend
-        class="fs-1 fw-bold font-monospace border-bottom border-info mb-3 mt-2"
-      >
-        Reset Password
-      </legend>
-      <div class="form-group">
-        {{form.email.label(class="form-control-label")}} {%if
-        form.email.errors%} {{form.email(class="form-control form-control-lg
-        is-invalid")}} {%for error in form.email.errors%}
-        <div class="invalid-feedback">{{error}}</div>
-        {%endfor%} {%else%} {{form.email(class="form-control form-control-lg")}}
-        {%endif%}
+<div class="page page--narrow">
+  <div class="surface surface--pad">
+    <form method="POST" action="">
+      {{form.hidden_tag()}}
+      <fieldset class="form-group d-grid gap-3">
+        <legend>Reset password</legend>
+        <p class="text-muted" style="margin-top: -1rem">
+          Enter the email address on your account and we'll send you a link to set a new
+          password.
+        </p>
+
+        <div class="form-group">
+          {{form.email.label(class="form-control-label")}}
+          {%if form.email.errors%}
+            {{form.email(class="form-control form-control-lg is-invalid")}}
+            {%for error in form.email.errors%}
+              <div class="invalid-feedback">{{error}}</div>
+            {%endfor%}
+          {%else%}
+            {{form.email(class="form-control form-control-lg", placeholder="you@example.com")}}
+          {%endif%}
+        </div>
+      </fieldset>
+
+      <div class="form-group d-grid mt-4">
+        {{form.submit(class="btn btn-info btn-lg")}}
       </div>
-    </fieldset>
-    <div class="form-group">
-      {{form.submit(class="btn btn-outline-info btn-lg mt-3 mb-1")}}
-    </div>
-  </form>
+    </form>
+
+    <hr />
+    <a class="link-info text-decoration-none" style="font-size: 0.9rem"
+       href="{{url_for('users.login')}}">&larr; Back to log in</a>
+  </div>
 </div>
 {% endblock content%}

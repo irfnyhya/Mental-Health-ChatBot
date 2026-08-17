@@ -1,67 +1,93 @@
 {%extends "layout.html"%} {%block content%}
-<div class="container-sm px-5">
-  <div class="row">
-    <div class="col-8">
+<div class="auth">
+  <div class="auth__card">
+    <aside class="auth__aside">
+      <img src="{{url_for('static',filename='images/register.jpg')}}" id="register-image" alt="" />
+      <div class="auth__aside-body">
+        <blockquote>
+          “Small steps still count as progress.”
+        </blockquote>
+        <p>
+          An account keeps your chat history and journal entries so you can look back on
+          them later.
+        </p>
+      </div>
+    </aside>
+
+    <div class="auth__body">
       <form method="POST" action="">
         {{form.hidden_tag()}}
         <fieldset class="form-group d-grid gap-3">
-          <legend
-            class="fs-1 fw-bold font-monospace border-bottom border-info mb-3 mt-2"
-          >
-            Register
-          </legend>
+          <legend>Create account</legend>
+
           <div class="form-group">
-            {{form.username.label(class="form-control-label")}} {%if
-            form.username.errors%} {{form.username(class="form-control
-            form-control-lg is-invalid")}} {%for error in form.username.errors%}
-            <div class="invalid-feedback">{{error}}</div>
-            {%endfor%} {%else%} {{form.username(class="form-control
-            form-control-lg")}} {%endif%}
-          </div>
-          <div class="form-group">
-            {{form.email.label(class="form-control-label")}} {%if
-            form.email.errors%} {{form.email(class="form-control form-control-lg
-            is-invalid")}} {%for error in form.email.errors%}
-            <div class="invalid-feedback">{{error}}</div>
-            {%endfor%} {%else%} {{form.email(class="form-control form-control-lg")}}
+            {{form.username.label(class="form-control-label")}}
+            {%if form.username.errors%}
+              {{form.username(class="form-control form-control-lg is-invalid")}}
+              {%for error in form.username.errors%}
+                <div class="invalid-feedback">{{error}}</div>
+              {%endfor%}
+            {%else%}
+              {{form.username(class="form-control form-control-lg", placeholder="What should I call you?")}}
             {%endif%}
           </div>
+
           <div class="form-group">
-            {{form.password.label(class="form-control-label")}} {%if
-            form.password.errors%} {{form.password(class="form-control
-            form-control-lg is-invalid")}} {%for error in form.password.errors%}
-            <div class="invalid-feedback">{{error}}</div>
-            {%endfor%} {%else%} {{form.password(class="form-control
-            form-control-lg")}} {%endif%}
+            {{form.email.label(class="form-control-label")}}
+            {%if form.email.errors%}
+              {{form.email(class="form-control form-control-lg is-invalid")}}
+              {%for error in form.email.errors%}
+                <div class="invalid-feedback">{{error}}</div>
+              {%endfor%}
+            {%else%}
+              {{form.email(class="form-control form-control-lg", placeholder="you@example.com")}}
+            {%endif%}
           </div>
+
           <div class="form-group">
-            {{form.confirm_password.label(class="form-control-label")}} {%if
-            form.confirm_password.errors%}
-            {{form.confirm_password(class="form-control form-control-lg
-            is-invalid")}} {%for error in form.confirm_password.errors%}
-            <div class="invalid-feedback">{{error}}</div>
-            {%endfor%} {%else%} {{form.confirm_password(class="form-control
-            form-control-lg")}} {%endif%}
+            {{form.password.label(class="form-control-label")}}
+            {%if form.password.errors%}
+              {{form.password(class="form-control form-control-lg is-invalid")}}
+              {%for error in form.password.errors%}
+                <div class="invalid-feedback">{{error}}</div>
+              {%endfor%}
+            {%else%}
+              {{form.password(class="form-control form-control-lg", placeholder="••••••••")}}
+            {%endif%}
+          </div>
+
+          <div class="form-group">
+            {{form.confirm_password.label(class="form-control-label")}}
+            {%if form.confirm_password.errors%}
+              {{form.confirm_password(class="form-control form-control-lg is-invalid")}}
+              {%for error in form.confirm_password.errors%}
+                <div class="invalid-feedback">{{error}}</div>
+              {%endfor%}
+            {%else%}
+              {{form.confirm_password(class="form-control form-control-lg", placeholder="••••••••")}}
+            {%endif%}
           </div>
         </fieldset>
-        <div class="form-group">
-          {{form.submit(class="btn btn-outline-info btn-lg mt-3")}}
+
+        <div class="form-group d-grid mt-4">
+          {{form.submit(class="btn btn-info btn-lg")}}
         </div>
       </form>
-      <hr />
-      <div>
-        <small
-          >Already Have an Account?
-          <a class="link-info text-decoration-none" href="{{url_for('users.login')}}"
-            >Sign In</a
-          ></small
-        >
+
+      <p class="text-muted mt-3 mb-0" style="font-size: 0.85rem">
+        Your journal and conversations are private to your account.
+      </p>
+
+      <div class="entry-divider mt-3"><span>or</span></div>
+
+      <div class="d-grid gap-2">
+        <a class="btn btn-outline-info" href="{{url_for('users.login')}}">
+          I already have an account
+        </a>
+        <a class="btn btn-outline-secondary" href="{{url_for('chatbot.chat')}}">
+          Continue as guest instead
+        </a>
       </div>
-    </div>
-    <div class="col-4">
-      <img src="{{url_for('static',filename='images/register.jpg')}}" 
-      id="register-image"
-      class="img-fluid rounded-start my-4">
     </div>
   </div>
 </div>

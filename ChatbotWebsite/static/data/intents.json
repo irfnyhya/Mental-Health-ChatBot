@@ -55,7 +55,11 @@
     },
     {
       "tag": "Morning",
-      "patterns": ["Good morning", "Morning", "Morning Chatbot"],
+      "patterns": [
+        "Good morning",
+        "Morning",
+        "Morning Chatbot"
+      ],
       "responses": [
         "Good morning. I hope you had a good night's sleep. How are you feeling today?"
       ],
@@ -63,19 +67,35 @@
     },
     {
       "tag": "Afternoon",
-      "patterns": ["Good afternoon", "Afternoon", "Afternoon Chatbot"],
-      "responses": ["Good afternoon. How is your day going?"],
+      "patterns": [
+        "Good afternoon",
+        "Afternoon",
+        "Afternoon Chatbot"
+      ],
+      "responses": [
+        "Good afternoon. How is your day going?"
+      ],
       "context_set": ""
     },
     {
       "tag": "Evening",
-      "patterns": ["Good evening", "Evening", "Evening Chatbot"],
-      "responses": ["Good evening. How has your day been?"],
+      "patterns": [
+        "Good evening",
+        "Evening",
+        "Evening Chatbot"
+      ],
+      "responses": [
+        "Good evening. How has your day been?"
+      ],
       "context_set": ""
     },
     {
       "tag": "Night",
-      "patterns": ["Good night", "Night", "Night Chatbot"],
+      "patterns": [
+        "Good night",
+        "Night",
+        "Night Chatbot"
+      ],
       "responses": [
         "Good night. Get some proper sleep",
         "Good night. Sweet dreams."
@@ -84,8 +104,13 @@
     },
     {
       "tag": "Haha",
-      "patterns": ["Haha"],
-      "responses": ["Haha", "Glad you are laughing :)"],
+      "patterns": [
+        "Haha"
+      ],
+      "responses": [
+        "Haha",
+        "Glad you are laughing :)"
+      ],
       "context_set": ""
     },
     {
@@ -193,7 +218,7 @@
         "How were you created?"
       ],
       "responses": [
-        "I was created by Thean Yee Sin as his final year project.",
+        "I was created by Irfan.",
         "I was trained on a text dataset using Deep Learning & Natural Language Processing techniques",
         "The real question is: Who created you?"
       ],
@@ -201,7 +226,11 @@
     },
     {
       "tag": "Username",
-      "patterns": ["My name is ", "I am name ", "I go by "],
+      "patterns": [
+        "My name is ",
+        "I am name ",
+        "I go by "
+      ],
       "responses": [
         "Oh nice to meet you. Tell me how was your week?",
         "Nice to meet you. So tell me. How do you feel today?",
@@ -226,7 +255,6 @@
       ],
       "context_set": ""
     },
-
     {
       "tag": "Jokes",
       "patterns": [
@@ -248,7 +276,11 @@
     },
     {
       "tag": "Quotes",
-      "patterns": ["Tell me some good quotes", "Quotes", "Tell me some quotes"],
+      "patterns": [
+        "Tell me some good quotes",
+        "Quotes",
+        "Tell me some quotes"
+      ],
       "responses": [
         " 'There is love, there is music, there is no limit, there is work, there is the precious sense that this is the hour of grace when all things gather and distil to create the rest of my life. I don't believe in God, I believe in everything.' ",
         " 'Tomorrow is always fresh, with no mistakes in it yet' ",
@@ -265,7 +297,10 @@
     },
     {
       "tag": "Advices",
-      "patterns": ["Give me some advices", "Advices"],
+      "patterns": [
+        "Give me some advices",
+        "Advices"
+      ],
       "responses": [
         "Make time for self-care activities that you enjoy",
         "Practice relaxation techniques, such as deep breathing or meditation",
@@ -299,7 +334,9 @@
         "Wrong answer",
         "Wrong"
       ],
-      "responses": ["I'm very sorry. Let's try that again"],
+      "responses": [
+        "I'm very sorry. Let's try that again"
+      ],
       "context_set": ""
     },
     {
@@ -310,25 +347,46 @@
         "Correct response",
         "Correct"
       ],
-      "responses": ["I'm glad that I could help."],
+      "responses": [
+        "I'm glad that I could help."
+      ],
       "context_set": ""
     },
     {
       "tag": "Disagree",
-      "patterns": ["I disagree", "Disagree"],
-      "responses": ["Why is that?"],
+      "patterns": [
+        "I disagree",
+        "Disagree"
+      ],
+      "responses": [
+        "Why is that?"
+      ],
       "context_set": ""
     },
     {
       "tag": "Agree",
-      "patterns": ["I agree", "Agree"],
-      "responses": ["Cool :)", "Nice, glad you agreed"],
+      "patterns": [
+        "I agree",
+        "Agree"
+      ],
+      "responses": [
+        "Cool :)",
+        "Nice, glad you agreed"
+      ],
       "context_set": ""
     },
     {
       "tag": "Neutral",
-      "patterns": ["Okay", "OK", "Alright"],
-      "responses": ["Okay!", "Alright", "Alrighty"],
+      "patterns": [
+        "Okay",
+        "OK",
+        "Alright"
+      ],
+      "responses": [
+        "Okay!",
+        "Alright",
+        "Alrighty"
+      ],
       "context_set": ""
     },
     {
@@ -456,7 +514,13 @@
         "I feel nervous",
         "I feel like I am going to have a panic attack",
         "anxious",
-        "nervous"
+        "nervous",
+        "I keep overthinking everything",
+        "I can't stop overthinking",
+        "I overthink everything when I am alone",
+        "I keep ruminating about things",
+        "My mind keeps racing and I overthink",
+        "Overthinking"
       ],
       "responses": [
         "Don't be hard on yourself. Can you tell me more about this feeling",
@@ -653,7 +717,12 @@
         "I think i'm depressed.",
         "I have depression",
         "I'm struggling with depression",
-        "depressed"
+        "depressed",
+        "I feel hopeless",
+        "I feel hopeless about everything",
+        "Everything feels hopeless",
+        "There is a hopelessness I can't shake",
+        "Hopeless"
       ],
       "responses": [
         "It helps to talk about what's happening. You're going to be okay",
@@ -942,7 +1011,15 @@
         "Lonely",
         "Loneliness",
         "I've been feeling lonely lately",
-        "Why am I feeling lonely?"
+        "Why am I feeling lonely?",
+        "I never feel loved",
+        "I don't feel loved",
+        "I do not feel loved anymore",
+        "I don't feel connected to anyone",
+        "I feel isolated",
+        "I feel isolated from everyone",
+        "I have withdrawn from everyone",
+        "I feel withdrawn from people"
       ],
       "responses": [
         "Loneliness is a common feeling, but it's important to remember that there are people who care about you. Talk to them or give them a call.",
@@ -1392,7 +1469,11 @@
         "I can't do anything.",
         "I am so useless",
         "I don't see the point in anything",
-        "Worthless"
+        "Worthless",
+        "I don't feel good enough",
+        "I never feel good enough",
+        "I am not good enough",
+        "I don't feel like I matter"
       ],
       "responses": [
         "It sounds like you're going through a tough time right now. Remember that your worth is not defined by your productivity or what you can do for others.",
@@ -1450,7 +1531,9 @@
         "I'm scared",
         "I am feeling scread",
         "Scared and don't know what to do",
-        "Scared"
+        "Scared",
+        "I don't feel safe",
+        "I never feel safe"
       ],
       "responses": [
         "I understand that feeling scared can be overwhelming. It's important to remember that you don't have to face your fear alone. There are many resources available to help you cope with your fear, such as support groups and counseling services.",
@@ -1466,7 +1549,9 @@
         "I feel bored",
         "I'm feeling uninterested",
         "I'm feeling restless and uninterested",
-        "Everything is so dull"
+        "Everything is so dull",
+        "I don't find anything fun",
+        "Nothing is fun anymore"
       ],
       "responses": [
         "Boredom is a common feeling, but there are things you can do to change it. Try finding a new hobby or activity to do!",
@@ -1483,7 +1568,12 @@
         "I'm feeling exhausted",
         "I can't seem to shake off this fatigue",
         "Tired",
-        "Exhausted"
+        "Exhausted",
+        "I never feel rested",
+        "I don't feel rested",
+        "I am not getting enough rest",
+        "I don't have any energy",
+        "I have no energy left"
       ],
       "responses": [
         "I'm sorry to hear that you're feeling tired. It's important to take care of yourself and get enough rest.",
@@ -1501,7 +1591,16 @@
         "I can't seem to find motivation to do anything",
         "I'm demotivated",
         "I am struggling with lack of motivation",
-        "Demotivated"
+        "Demotivated",
+        "I am no longer hopeful",
+        "I don't feel hopeful",
+        "I do not feel motivated",
+        "I have no motivation",
+        "I am not motivated anymore",
+        "I don't feel driven",
+        "I feel unmotivated",
+        "I am unmotivated lately",
+        "Unmotivated"
       ],
       "responses": [
         "I'm sorry to hear that you're feeling demotivated. Sometimes it can be difficult to find motivation when we're feeling down or stuck. Try taking a break or do something you enjoy to help boost your mood.",
@@ -1588,6 +1687,69 @@
         "I'm so happy for you that you're feeling excited!",
         "It's always wonderful to feel excited about something. I am happy for you!",
         "That's great to hear!"
+      ],
+      "context_set": ""
+    },
+    {
+      "tag": "Feeling Numb",
+      "patterns": [
+        "I don't really feel excited about anything anymore",
+        "I don't feel excited about anything",
+        "I am not excited about anything anymore",
+        "Nothing excites me anymore",
+        "I don't enjoy anything anymore",
+        "I don't enjoy the things I used to like",
+        "I have lost interest in everything",
+        "Nothing feels interesting anymore",
+        "Nothing makes me happy anymore",
+        "I don't look forward to anything",
+        "I don't feel anything anymore",
+        "I feel numb",
+        "I feel empty inside",
+        "I feel emotionally flat",
+        "I am just going through the motions",
+        "I still do my usual stuff but I don't feel anything",
+        "I am functioning on the outside but I feel empty inside",
+        "I look fine on the outside but mentally I am tired",
+        "I feel burnt out",
+        "I am burned out",
+        "I feel drained all the time",
+        "Numb",
+        "Emptiness",
+        "Anhedonia",
+        "I have burnout",
+        "I think I am experiencing burnout",
+        "Burnout"
+      ],
+      "responses": [
+        "That sounds like a heavy, flat kind of tired — where things still get done, but none of it really lands. That is a real experience, and it has a name: losing your sense of enjoyment is one of the ways low mood and burnout tend to show up. How long has it felt like this?",
+        "Going through the motions while feeling nothing underneath can be exhausting in a way that is hard to explain to people. Thank you for telling me. Has anything felt different recently, or has it been a slow drift?",
+        "It makes sense that you are unsure whether this is unhappiness or tiredness — they overlap a lot, and you do not have to work out the label to deserve support. When you are alone with your thoughts, what tends to come up?",
+        "Feeling flat and not looking forward to things is worth paying attention to, especially when it lasts for weeks. It is not something you have to push through alone — talking it over with a doctor or counsellor can help sort out what is going on. In the meantime, would it help to talk about what a typical day feels like for you?"
+      ],
+      "context_set": "feeling numb"
+    },
+    {
+      "tag": "Feeling Okay",
+      "patterns": [
+        "I feel fine",
+        "I am fine",
+        "I feel okay",
+        "I am okay",
+        "I feel alright",
+        "I am alright",
+        "Fine",
+        "Not bad",
+        "I feel normal",
+        "I feel neutral",
+        "Nothing much, I feel fine",
+        "I am doing fine",
+        "I feel steady"
+      ],
+      "responses": [
+        "I am glad things feel steady right now. Is there anything on your mind you would like to talk through?",
+        "That is good to hear. If anything changes or something starts weighing on you, I am here.",
+        "Thanks for letting me know. Would you like to explore a topic, try a mindfulness exercise, or just chat?"
       ],
       "context_set": ""
     },
@@ -1690,7 +1852,9 @@
         "I'm so insecure lately",
         "I can't help feeling insecure all the time",
         "My insecurity is really getting to me",
-        "Insecured"
+        "Insecured",
+        "I don't feel confident",
+        "I am not confident at all"
       ],
       "responses": [
         "Feeling insecure can be tough. Just remember that you are valuable and important, no matter what your brain may be telling you.",
@@ -1737,7 +1901,11 @@
         "My mood has gotten worse",
         "I'm struggling more than before",
         "Feeling Worse",
-        "Feeling more negative"
+        "Feeling more negative",
+        "I don't feel better",
+        "I am not feeling better",
+        "I don't feel any better",
+        "I am not getting better"
       ],
       "responses": [
         "I'm sorry to hear that you're feeling worse.",
@@ -1942,7 +2110,13 @@
         "I am sad",
         "I feel down today",
         "I sad",
-        "sad"
+        "sad",
+        "I don't feel happy",
+        "I do not feel happy anymore",
+        "I am not happy",
+        "I never feel happy",
+        "I don't feel good at all",
+        "I am not okay"
       ],
       "responses": [
         "I am sorry to hear that you're feeling sad. It is okay to feel sad sometimes, and it is important to take care of yourself when you do.",
@@ -2879,7 +3053,11 @@
     },
     {
       "tag": "Therapy Definition",
-      "patterns": ["What is therapy?", "Define therapy", "Therapy"],
+      "patterns": [
+        "What is therapy?",
+        "Define therapy",
+        "Therapy"
+      ],
       "responses": [
         "Therapy is a form of treatment that aims to help resolve mental or emotional issues. It is helpful for those with mental health conditions or even everyday life challenges."
       ],
@@ -2901,7 +3079,10 @@
     },
     {
       "tag": "Health Concerns",
-      "patterns": ["I'm worried about my health", "I have a health concern"],
+      "patterns": [
+        "I'm worried about my health",
+        "I have a health concern"
+      ],
       "responses": [
         "It's important to take care of your health and seek medical attention if you have any concerns. Consider scheduling an appointment with your doctor or speaking to a healthcare professional."
       ],
@@ -2920,7 +3101,10 @@
     },
     {
       "tag": "Support Group",
-      "patterns": ["Where can I go to find a support group?", "support group"],
+      "patterns": [
+        "Where can I go to find a support group?",
+        "support group"
+      ],
       "responses": [
         "Many people find peer support a helpful tool that can aid in their recovery. There are a variety of organizations that offer support groups for consumers, their family members and friends. Some support groups are peer-led, while others may be led by a mental health professional."
       ],
@@ -2952,7 +3136,11 @@
     },
     {
       "tag": "SOS",
-      "patterns": ["hotline", "sos", "SOS hotlines"],
+      "patterns": [
+        "hotline",
+        "sos",
+        "SOS hotlines"
+      ],
       "responses": [
         "Please press the red 'SOS' button above on the nagivation bar!"
       ],
@@ -2972,7 +3160,9 @@
     },
     {
       "tag": "Ask",
-      "patterns": ["Can I ask you something?"],
+      "patterns": [
+        "Can I ask you something?"
+      ],
       "responses": [
         "Sure. I'll try my best to answer you",
         "Of course. Feel free to ask me anything. I'll do my best to answer you"
@@ -3025,8 +3215,12 @@
     },
     {
       "tag": "Ping Pong",
-      "patterns": ["Ping"],
-      "responses": ["Pong"],
+      "patterns": [
+        "Ping"
+      ],
+      "responses": [
+        "Pong"
+      ],
       "context_set": ""
     },
     {
@@ -3037,7 +3231,9 @@
         "How do I reach you",
         "Are you on social media"
       ],
-      "responses": ["I am always right here. You can reach me anytime"],
+      "responses": [
+        "I am always right here. You can reach me anytime"
+      ],
       "context_set": ""
     },
     {

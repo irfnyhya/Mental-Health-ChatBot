@@ -1,46 +1,115 @@
 {%extends 'layout.html'%}{%block content%}
-<div class="container-fluid d-grid">
-  <h1
-    id="about-us-title"
-    class="mx-auto mt-2 mb-5 fw-bold font-monospace border-bottom border-info"
-  >
-    About Us
-  </h1>
-  <div class="container text-center">
-    <div class="row row-cols-2">
-      <div class="col">
-        <img
-          src="{{url_for('static',filename='images/chatbot.png')}}"
-          alt="Mental Health Chatbot Picture"
-          class="rounded-circle border border-secondary mx-auto mb-5 d-block shadow"
-          style="width: 18.75rem; height: 18.75rem"
-        />
-      </div>
-      <div class="col">
+<div class="page">
+  <div class="page-head">
+    <span class="page-head__eyebrow">About</span>
+    <h1 id="about-us-title" class="page-head__title">
+      Built to inform, not to diagnose
+    </h1>
+    <p class="page-head__lead">
+      This chatbot exists to make reliable mental health information easy to reach — at
+      the moment you actually want it, without a waiting room or a form to fill in.
+    </p>
+  </div>
+
+  <div class="about-intro">
+    <div class="about-intro__media">
+      <img
+        src="{{url_for('static',filename='images/chatbot.png')}}"
+        alt="Mental Health Chatbot"
+      />
+    </div>
+    <div class="about-intro__body stack" style="--stack-gap: 1.15rem">
+      <p>
+        Welcome. This chatbot is designed to provide reliable information and resources to
+        help you understand and look after your mental health and wellbeing.
+      </p>
+      <p>
+        Seeking help can be hard to start. The aim here is to make that first step as
+        comfortable and low-pressure as possible — you can browse, ask, or simply read,
+        and no one is watching.
+      </p>
+      <div class="callout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4m0-4h.01" />
+        </svg>
         <p>
-          Welcome to our mental health chatbot! This mental health chatbot is designed to provide reliable information and resources to help individuals improve their mental health and wellbeing.
-        </p>
-        <hr>
-        <p>
-          We understand that seeking help for mental health concerns can be challenging, and our chatbot is designed to make the process as comfortable and accessible as possible.
-        </p>
-        <hr>
-        <p>
-          However, please remember that our chatbot is not a substitute for professional help. If you are experiencing a mental health crisis, please seek help from a mental health professional.
-      </div>
-      <div class="col">
-        <h2>Our Mission</h2>
-        <p>
-          We believe that education and awareness are critical components of mental health. Our chatbot aimed to provide accurate and up-to-date information on various mental health conditions, including symptoms, causes and effects. We also provide a variety of resouces, such as mental health tests and exercises, to help you evaluate your mental health and improve your overall wellbeing.
-        </p>
-      </div>
-      <div class="col">
-        <h2>Our Team</h2>
-        <p>
-          Chatbot was developed by a dedicated student who is passionate about mental health. The developer is committed to play a part in breaking down the stigma surrounding mental health and create a supportive community for individuals to seek help. Thank you for choosing our mental health chatbot as your first step towards a healthier and happier life! We are here to support you every step of the way.<br> Contact the developer <strong>(yeesinthean@outlook.com)</strong> if you have any questions or feedback.
+          Please remember this chatbot is <strong>not a substitute for professional
+          help</strong>. If you are experiencing a mental health crisis,
+          <a href="{{url_for('main.sos')}}">reach a crisis line</a> or contact a mental
+          health professional.
         </p>
       </div>
     </div>
   </div>
-  {%endblock content%}
+
+  <div class="feature-grid" style="margin-top: clamp(2.5rem, 6vw, 4rem)">
+    <article class="surface surface--pad feature">
+      <div class="feature__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <path d="m4.93 4.93 4.24 4.24m5.66 5.66 4.24 4.24m0-14.14-4.24 4.24m-5.66 5.66-4.24 4.24"/>
+        </svg>
+      </div>
+      <h3>Our mission</h3>
+      <p>
+        Education and awareness are critical parts of mental health. The chatbot aims to
+        give accurate, up-to-date information on conditions, symptoms, causes and effects
+        — plus tests and exercises to help you evaluate and improve your wellbeing.
+      </p>
+    </article>
+
+    <article class="surface surface--pad feature">
+      <div class="feature__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      </div>
+      <h3>Who made it</h3>
+      <p>
+        Developed by <strong>Irfan</strong> as a final year university project, driven by
+        an interest in breaking down the stigma around mental health and building
+        something genuinely supportive.
+      </p>
+    </article>
+
+    <article class="surface surface--pad feature">
+      <div class="feature__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+          <path d="M4 22v-7" />
+        </svg>
+      </div>
+      <h3>How it works</h3>
+      <p>
+        Messages are matched against a curated set of mental health intents using a neural
+        network trained with TensorFlow and NLTK. Risk phrases are detected separately and
+        always surface crisis resources.
+      </p>
+    </article>
+
+    <article class="surface surface--pad feature">
+      <div class="feature__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16v16H4z" opacity="0" />
+          <path d="M22 2 11 13" />
+          <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+        </svg>
+      </div>
+      <h3>Get in touch</h3>
+      <p>
+        Questions or feedback are welcome — reach the developer at
+        <strong>irfanyahya808@gmail.com</strong>. Thank you for choosing this as a step
+        towards feeling better.
+      </p>
+    </article>
+  </div>
 </div>
+{%endblock content%}

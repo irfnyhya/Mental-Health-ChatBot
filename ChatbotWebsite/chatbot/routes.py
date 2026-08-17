@@ -1,4 +1,15 @@
-from flask import Blueprint, render_template, request, jsonify, url_for, flash, redirect
+import uuid
+
+from flask import (
+    Blueprint,
+    render_template,
+    request,
+    jsonify,
+    url_for,
+    flash,
+    redirect,
+    session,
+)
 from flask_login import current_user
 from ChatbotWebsite import db
 from ChatbotWebsite.chatbot.chatbot import *
@@ -8,6 +19,20 @@ from ChatbotWebsite.chatbot.mindfulness import *
 from ChatbotWebsite.models import ChatMessage
 
 chatbot = Blueprint("chatbot", __name__)
+
+
+def conversation_id():
+    """Stable per-conversation key for the chatbot's context tracking.
+
+    Without this every visitor shared a single hardcoded key, so one user's
+    topic context decided what "tell me more" returned for everybody else.
+    Guests get a random id stored in their own signed session cookie.
+    """
+    if current_user.is_authenticated:
+        return f"user-{current_user.id}"
+    if "guest_id" not in session:
+        session["guest_id"] = uuid.uuid4().hex
+    return f"guest-{session['guest_id']}"
 
 
 # Chat Page (Main Page)
@@ -30,7 +55,7 @@ def chat():
 @chatbot.route("/chat_messages", methods=["POST"])
 def chatting():
     message = request.form["msg"]
-    response = get_response(message)
+    response = get_response(message, conversation_id())
     if current_user.is_authenticated:
         user_message = ChatMessage(sender="user", message=message, user=current_user)
         bot_message = ChatMessage(sender="bot", message=response, user=current_user)
