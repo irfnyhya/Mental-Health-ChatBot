@@ -13,11 +13,16 @@ from nltk.stem import WordNetLemmatizer
 from ChatbotWebsite.chatbot.crisis import detect_crisis, CRISIS_RESPONSE
 from ChatbotWebsite.chatbot.selection import current_topic, remember_topic, select_intent
 
+from ChatbotWebsite.chatbot.paths import static_path
+
 if os.environ.get("VERCEL"):
     os.environ.setdefault("NLTK_DATA", "/tmp/nltk_data")
 
-nltk.download("punkt", quiet=True)
-nltk.download("wordnet", quiet=True)
+try:
+    nltk.download("punkt", quiet=True)
+    nltk.download("wordnet", quiet=True)
+except Exception:
+    pass
 
 # Lemmatizer
 lemmatizer = WordNetLemmatizer()
@@ -29,9 +34,7 @@ spell = Speller()
 # pair is retrained instead of silently producing wrong class indices.
 PREPROCESS_VERSION = 3
 
-INTENTS_PATH = os.path.join(
-    os.path.dirname(__file__), "..", "static", "data", "intents.json"
-)
+INTENTS_PATH = static_path("data", "intents.json")
 _ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MODEL_PATH = os.path.join(_ROOT, "chatbot-model.h5")
 PICKLE_PATH = os.path.join(_ROOT, "data.pickle")
@@ -95,12 +98,19 @@ PUNCTUATION = {".", ",", ";", ":", "!", "?", "--"}
 NEGATION_WINDOW = 6
 
 
+def _tokenize(text):
+    try:
+        return nltk.word_tokenize(text)
+    except LookupError:
+        return re.findall(r"[A-Za-z']+|[.!,?;:]", text)
+
+
 def preprocess(text):
     """Tokenize, lowercase, lemmatize and apply negation scope tagging.
 
     Used by BOTH training and inference — they must never diverge.
     """
-    tokens = nltk.word_tokenize(expand_contractions(text))
+    tokens = _tokenize(expand_contractions(text))
     processed = []
     remaining = 0
 
@@ -117,7 +127,10 @@ def preprocess(text):
             processed.append(token)
             continue
 
-        lemma = lemmatizer.lemmatize(token)
+        try:
+            lemma = lemmatizer.lemmatize(token)
+        except LookupError:
+            lemma = token
         if remaining > 0:
             processed.append("NEG_" + lemma)
             remaining -= 1
@@ -209,7 +222,11 @@ def load_or_train():
         if os.environ.get("VERCEL"):
             words, classes, _documents = build_vocabulary()
             return words, classes, None
-        return train_model()
+        try:
+            return train_model()
+        except Exception:
+            words, classes, _documents = build_vocabulary()
+            return words, classes, None
 
 
 words, classes, model = load_or_train()

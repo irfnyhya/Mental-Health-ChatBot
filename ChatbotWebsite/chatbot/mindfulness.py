@@ -1,7 +1,8 @@
 import json
 
-# load mindfulness exercises from json file
-with open("ChatbotWebsite/static/mindfulness/mindfulness.json") as file:
+from ChatbotWebsite.chatbot.paths import static_path
+
+with open(static_path("mindfulness", "mindfulness.json")) as file:
     mindfulness_exercises = json.load(file)
 
 

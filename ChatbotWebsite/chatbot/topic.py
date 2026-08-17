@@ -1,7 +1,8 @@
 import json
 
-# load topics from json file
-with open("ChatbotWebsite/static/data/topics.json") as file:
+from ChatbotWebsite.chatbot.paths import static_path
+
+with open(static_path("data", "topics.json")) as file:
     topics = json.load(file)
 
 
