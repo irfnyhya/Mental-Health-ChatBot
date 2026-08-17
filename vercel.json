@@ -1,9 +1,3 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "run.py": {
-      "maxDuration": 60,
-      "includeFiles": "ChatbotWebsite/**"
-    }
-  }
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }

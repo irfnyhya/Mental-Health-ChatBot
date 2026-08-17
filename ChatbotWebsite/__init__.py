@@ -25,18 +25,25 @@ def create_app(config_class=Config):
     mail.init_app(app)
     login_manager.init_app(app)
 
-    # Import the routes
     from ChatbotWebsite.main.routes import main
-    from ChatbotWebsite.chatbot.routes import chatbot
     from ChatbotWebsite.users.routes import users
     from ChatbotWebsite.errors.handlers import errors
     from ChatbotWebsite.journal.routes import journals
 
-    # Register the routes
     app.register_blueprint(users)
-    app.register_blueprint(chatbot)
     app.register_blueprint(main)
     app.register_blueprint(errors)
     app.register_blueprint(journals)
+
+    try:
+        from ChatbotWebsite.chatbot.routes import chatbot
+
+        app.register_blueprint(chatbot)
+    except Exception:
+        @app.route("/chat")
+        def chatbot_unavailable():
+            return (
+                "Chat is temporarily unavailable. Other pages should still work."
+            ), 503
 
     return app

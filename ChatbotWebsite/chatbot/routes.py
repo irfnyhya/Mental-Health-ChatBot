@@ -12,10 +12,12 @@ from flask import (
 )
 from flask_login import current_user
 from ChatbotWebsite import db
-from ChatbotWebsite.chatbot.chatbot import *
-from ChatbotWebsite.chatbot.topic import *
-from ChatbotWebsite.chatbot.test import *
-from ChatbotWebsite.chatbot.mindfulness import *
+from ChatbotWebsite.chatbot.topic import topics, get_content
+from ChatbotWebsite.chatbot.test import tests, get_questions, get_test_messages
+from ChatbotWebsite.chatbot.mindfulness import (
+    mindfulness_exercises,
+    get_description,
+)
 from ChatbotWebsite.models import ChatMessage
 
 chatbot = Blueprint("chatbot", __name__)
@@ -54,6 +56,8 @@ def chat():
 # Chat Messages, Post reqeust, get response from chatbot and add both messages to database
 @chatbot.route("/chat_messages", methods=["POST"])
 def chatting():
+    from ChatbotWebsite.chatbot.chatbot import get_response
+
     message = request.form["msg"]
     response = get_response(message, conversation_id())
     if current_user.is_authenticated:
