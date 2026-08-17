@@ -1,6 +1,7 @@
 import json
 import random
 import hashlib
+import os
 import re
 from collections import Counter, OrderedDict
 import numpy as np
@@ -8,16 +9,15 @@ import nltk
 import pickle
 from autocorrect import Speller
 from nltk.stem import WordNetLemmatizer
-from keras.models import Sequential
-from keras.layers import Dense, Dropout
-from keras.optimizers import Adam
-from keras.models import load_model
 
 from ChatbotWebsite.chatbot.crisis import detect_crisis, CRISIS_RESPONSE
 from ChatbotWebsite.chatbot.selection import current_topic, remember_topic, select_intent
 
-nltk.download("punkt")
-nltk.download("wordnet")
+if os.environ.get("VERCEL"):
+    os.environ.setdefault("NLTK_DATA", "/tmp/nltk_data")
+
+nltk.download("punkt", quiet=True)
+nltk.download("wordnet", quiet=True)
 
 # Lemmatizer
 lemmatizer = WordNetLemmatizer()
@@ -29,7 +29,12 @@ spell = Speller()
 # pair is retrained instead of silently producing wrong class indices.
 PREPROCESS_VERSION = 3
 
-INTENTS_PATH = "ChatbotWebsite/static/data/intents.json"
+INTENTS_PATH = os.path.join(
+    os.path.dirname(__file__), "..", "static", "data", "intents.json"
+)
+_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+MODEL_PATH = os.path.join(_ROOT, "chatbot-model.h5")
+PICKLE_PATH = os.path.join(_ROOT, "data.pickle")
 
 # load intents
 with open(INTENTS_PATH) as file:
@@ -143,6 +148,10 @@ def build_vocabulary():
 
 def train_model():
     """Train and persist the classifier. Returns (words, classes, model)."""
+    from tensorflow.keras.layers import Dense, Dropout
+    from tensorflow.keras.models import Sequential
+    from tensorflow.keras.optimizers import Adam
+
     words, classes, documents = build_vocabulary()
 
     training = []
@@ -171,25 +180,35 @@ def train_model():
     model.compile(loss="categorical_crossentropy", optimizer=adam, metrics=["accuracy"])
     model.fit(training, output, epochs=300, batch_size=10, verbose=1)
 
-    model.save("chatbot-model.h5")
-    with open("data.pickle", "wb") as f:
+    model.save(MODEL_PATH)
+    with open(PICKLE_PATH, "wb") as f:
         pickle.dump((words, classes, training, output, intents_fingerprint()), f)
     print("Done")
     return words, classes, model
 
 
 def load_or_train():
-    """Load the saved model, retraining if it does not match intents.json."""
+    """Load the saved model, retraining if it does not match intents.json.
+
+    Vercel functions are read-only (except /tmp) and time-limited, so training
+    there would fail. If no saved model is present, run without the neural net
+    and let phrase overlay / sticky topic handle replies.
+    """
     try:
-        with open("data.pickle", "rb") as f:
+        with open(PICKLE_PATH, "rb") as f:
             cached = pickle.load(f)
         # Older pickles have no fingerprint field and must be rebuilt.
         if len(cached) != 5 or cached[4] != intents_fingerprint():
             raise ValueError("saved model is stale")
         words, classes, training, output, _ = cached
-        model = load_model("chatbot-model.h5")
+        from tensorflow.keras.models import load_model
+
+        model = load_model(MODEL_PATH)
         return words, classes, model
     except Exception:
+        if os.environ.get("VERCEL"):
+            words, classes, _documents = build_vocabulary()
+            return words, classes, None
         return train_model()
 
 
@@ -325,8 +344,10 @@ def remember_context(id, value):
 
 # predict class, return list of tuples (tag, probability)
 def predict_class(message, ERROR_THRESHOLD=0.25):
+    if model is None:
+        return []
     bow = bag_of_words(message, words)
-    res = model.predict(np.array([bow]))[0]
+    res = model.predict(np.array([bow]), verbose=0)[0]
     results = [[i, r] for i, r in enumerate(res) if r > ERROR_THRESHOLD]
     results.sort(key=lambda x: x[1], reverse=True)
     return_list = []
