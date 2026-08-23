@@ -57,7 +57,7 @@ body.chat-page {
   object-fit: cover;
   border: 3px solid var(--surface);
   box-shadow: 0 0 0 1px var(--border), var(--shadow-md);
-  background: var(--surface-2);
+  background: #000;
 }
 
 .bot-card__status {
@@ -191,6 +191,7 @@ html[data-bs-theme="dark"] .sidebar-btn:hover {
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid var(--border);
+  background: #000;
 }
 
 .chat-header__title {
@@ -292,7 +293,7 @@ html[data-bs-theme="dark"] .main-chat {
   margin: 0;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--surface-2);
+  background: #000;
   border: 1px solid var(--border);
   box-shadow: var(--shadow-xs);
 }
